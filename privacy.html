@@ -3,53 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy - YouTube Shorts Automation</title>
+  <title>Privacy Policy · YouTube Shorts Automation</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy</h1>
-
-    <p>
-      YouTube Shorts Automation is a tool operated to generate
-      videos and upload them to authorized YouTube channels.
-    </p>
-
-    <h2>Google and YouTube access</h2>
-    <p>
-      The tool uses Google OAuth and the YouTube Data API.
-      It requests the youtube.upload permission to upload videos
-      and their associated titles, descriptions, and other upload
-      settings to an authorized YouTube channel.
-    </p>
-
-    <h2>Use and storage of data</h2>
-    <p>
-      The tool uses OAuth credentials to authenticate authorized
-      uploads. Its YouTube refresh token is stored as a GitHub
-      Actions secret and is made available to the upload workflow
-      when it runs. GitHub Actions processes workflow data, and
-      Google receives the video and metadata submitted for upload.
-    </p>
-
-    <h2>Revoking access and deletion</h2>
-    <p>
-      You can revoke the tool's access through
-      <a href="https://myaccount.google.com/connections">
-        Google Account connections
-      </a>.
-      The operator can also remove the stored refresh token from
-      GitHub Actions Secrets. Revoking access does not delete
-      videos already uploaded to YouTube; those can be managed
-      through YouTube Studio.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      For privacy questions or deletion requests, contact
-      <a href="mailto:sevkiemrekosger31@gmail.com">sevkiemrekosger31@gmail.com</a>.
-    </p>
-
-    <p><a href="index.html">Home</a></p>
+  <header>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Shorts Automation</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+  </header>
+  <main class="privacy">
+    <article>
+      <p class="eyebrow">YouTube Shorts Automation</p>
+      <h1>Privacy Policy<span>.</span></h1>
+      <p class="lead">The operator uses this tool to create and upload videos to authorized YouTube channels. Google OAuth controls which permissions the tool has for each channel.</p>
+      <h2>YouTube permissions</h2>
+      <p>The tool uses the YouTube Data API. The permissions depend on the channel.</p>
+      <ul>
+        <li><code>youtube.upload</code> lets the tool upload videos and submit their titles, descriptions and visibility settings.</li>
+        <li>Some channels also grant <code>youtube.readonly</code> so the tool can check the connected channel and read video information, such as visibility after upload.</li>
+      </ul>
+      <h2>How data is used and stored</h2>
+      <p>GitHub Actions runs the publishing workflow. The operator stores the refresh token as a GitHub Actions secret. Google receives the video and its metadata when the tool uploads it.</p>
+      <p>Publication records may include video IDs, titles, topics and upload status. The tool uses these records to track releases and prevent duplicates. Records committed to a public GitHub repository are publicly visible.</p>
+      <h2>Revoke access or request deletion</h2>
+      <p>Revoke access in <a href="https://myaccount.google.com/connections">Google Account connections</a>. The operator can remove the stored refresh token from GitHub Actions secrets. Revocation leaves existing uploads and publication records in place. Manage uploaded videos in <a href="https://studio.youtube.com/">YouTube Studio</a>.</p>
+      <p>For privacy questions or to request deletion of stored data, contact <a href="mailto:sevkiemrekosger31@gmail.com">sevkiemrekosger31@gmail.com</a>.</p>
+      <p>Read the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+      <a class="back" href="index.html">← Back to home</a>
+    </article>
   </main>
+  <footer>
+    <span>Independent tool. No affiliation with or endorsement by YouTube or Google.</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
 </body>
 </html>

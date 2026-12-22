@@ -1,0 +1,104 @@
+:root {
+  --ink: #182c35;
+  --accent: #c3432a;
+  --line: #d6d9cf;
+  background: #faf9f3;
+  color: var(--ink);
+  font: 100%/1.65 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  width: min(1120px, 90%);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+header, footer, nav, .brand, .action {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header, footer { justify-content: space-between; padding: 1.5rem 0 }
+header { border-bottom: 1px solid var(--line) }
+a { color: #15645b; text-underline-offset: .22em; overflow-wrap: anywhere }
+a:hover { color: var(--accent) }
+a:focus-visible { outline: 3px solid #126e97; outline-offset: 4px }
+header a { text-decoration: none; color: inherit; padding: .5rem 0; font-weight: 600 }
+.brand { font-size: 1.12rem; font-weight: 750; letter-spacing: -.04em; gap: .75rem }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 30px;
+  border-radius: 6px;
+  background: #fa7657;
+  box-shadow: -4px 3px 0 var(--ink);
+  transform: rotate(-8deg);
+  margin-left: 5px;
+}
+.mark::before {
+  content: "";
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid var(--ink);
+}
+nav { gap: clamp(1rem, 3vw, 2.5rem); font-size: .94rem }
+[aria-current] { text-decoration: underline 2px var(--accent); text-underline-offset: .5em }
+main { flex: 1 }
+.index {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: .78rem;
+  color: #26635c;
+  font-weight: 750;
+  letter-spacing: .16em;
+  margin: 0 0 1.2rem;
+}
+h1 { margin: 0; font-size: clamp(2.25rem, 5.6vw, 4.8rem); letter-spacing: -.065em; line-height: 1.03 }
+h1 span { color: var(--accent) }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: #46565b; max-width: 42ch; margin: 1.5rem 0 2rem }
+.action {
+  display: inline-flex;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: .9rem 1.3rem;
+}
+.action:hover { background: #24655a; color: white }
+.action span { font-size: 1.45rem; line-height: 1 }
+.art {
+  background: radial-gradient(#bbcdc2 1px, transparent 1.5px) center / 19px 19px;
+  border-radius: 24px;
+}
+svg { width: 100%; display: block }
+.privacy { width: min(100%, 720px); margin: 0 auto; padding: 4rem 0 }
+.privacy .lead { max-width: none }
+article { font-size: 1.07rem }
+h2 { font-size: 1.45rem; letter-spacing: -.035em; line-height: 1.25; margin: 2rem 0 .75rem }
+ul { padding-left: 1.25rem }
+li { margin: .75rem 0 }
+code { font-size: .94em; background: #e1ede5; padding: .12rem .32rem; border-radius: 4px; overflow-wrap: anywhere }
+.back { display: inline-block; margin-top: 1.6rem; font-weight: 650 }
+footer { font-size: .88rem; border-top: 1px solid var(--line); color: #506266 }
+footer a { flex-shrink: 0 }
+@media (max-width: 760px) {
+  .index { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0 2rem }
+  h1 { font-size: clamp(2.08rem, 11vw, 4rem) }
+  .art { width: min(100%, 360px); margin: auto }
+  header { flex-wrap: wrap; gap: .5rem; padding: 1rem 0 }
+  .brand { font-size: 1rem }
+  nav { font-size: .88rem; gap: .8rem }
+  footer { align-items: start; flex-direction: column; gap: .5rem }
+  .privacy { padding: 2.4rem 0 }
+  .action { font-size: .95rem; padding: .9rem 1rem }
+}
